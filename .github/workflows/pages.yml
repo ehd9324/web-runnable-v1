@@ -46,6 +46,7 @@ jobs:
           shutil.copytree(src, '_site', dirs_exist_ok=True)
           pathlib.Path('_site/.nojekyll').touch()
           PY
+          if [ -f _site/sw.js ]; then echo "// deployed $(date +%s)" >> _site/sw.js; fi
           find _site -maxdepth 2 -type f | head -100
       - name: Setup Pages
         uses: actions/configure-pages@v5

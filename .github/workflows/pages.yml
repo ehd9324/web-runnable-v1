@@ -26,7 +26,9 @@ jobs:
       - name: Unzip website package
         run: |
           mkdir -p _unzipped _site
-          unzip -q web-runnable-v1.zip -d _unzipped
+          ZIP=$(ls web-runnable-v*.zip | sort -V | tail -n 1)
+          echo "Deploying $ZIP"
+          unzip -q "$ZIP" -d _unzipped
           python3 - <<'PY'
           import pathlib, shutil
           root = pathlib.Path('_unzipped')
